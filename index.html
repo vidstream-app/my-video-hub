@@ -96,7 +96,7 @@ button.is-busy{opacity:.65;pointer-events:none}
 .modal-bg{position:fixed;inset:0;background:#000;z-index:200;display:flex;align-items:stretch;justify-content:center;padding:0}
 .player-modal{position:relative;width:100vw;height:100vh;height:100dvh;max-width:none;background:#000;border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column}
 .stage{position:relative;flex:1;width:100%;height:100%;background:#000;overflow:hidden}
-.stage video,.stage iframe{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain;filter:brightness(1.18) contrast(1.06)}
+.stage video,.stage iframe{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 .pm-head{position:absolute;top:0;left:0;right:0;z-index:30;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(to bottom,rgba(0,0,0,.78),rgba(0,0,0,0));border:0;transition:opacity .25s ease,transform .25s ease}
 .player-modal.ui-hidden .pm-head{opacity:0;pointer-events:none;transform:translateY(-100%)}
 .player-modal.ui-hidden .ctrl-bar{opacity:0;pointer-events:none;transform:translateY(100%)}
@@ -104,7 +104,6 @@ button.is-busy{opacity:.65;pointer-events:none}
 .player-modal.ui-hidden .ui-wake{display:block}
 .pm-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .pm-fs{background:var(--accent);color:#042f2e;border:none;padding:6px 11px;border-radius:9px;font-size:12px;font-weight:800;flex-shrink:0}
-.pm-bright{background:rgba(30,41,59,.85);color:#fde047;border:1px solid rgba(253,224,71,.35);padding:6px 9px;border-radius:9px;font-size:12px;font-weight:700;flex-shrink:0}
 .ctrl-bar{position:absolute;bottom:0;left:0;right:0;z-index:30;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0));border:0;padding:12px;transition:opacity .25s ease,transform .25s ease}
 .pm-foot{display:none}
 .pm-head .pm-title{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -221,7 +220,6 @@ button.is-busy{opacity:.65;pointer-events:none}
     <div class="pm-head">
       <div id="pmTitle" class="pm-title"></div>
       <div class="pm-actions">
-        <button id="pmBrBtn" class="pm-bright" onclick="cycleBrightness()">☀ +</button>
         <button id="pmFsBtn" class="pm-fs" onclick="toggleLandscape()">عرض ↻</button>
         <button class="pm-close" onclick="closePlayer()">إغلاق ✕</button>
       </div>
@@ -593,7 +591,6 @@ function openPlayer(v) {
     vidEl.play().catch(() => {});
   }
 
-  applyBrightness();
   modal.classList.remove("hidden");
   showUiTemp();
 }
@@ -647,28 +644,12 @@ function setSpeed(r) {
 }
 let uiHideTimer = null;
 let isLandscape = false;
-const brightLevels = [1.18, 1.32, 1.48, 1.0];
-let brightIdx = 0;
-
-function applyBrightness() {
-  const lv = brightLevels[brightIdx];
-  const f = "brightness(" + lv + ") contrast(1.06)";
-  document.getElementById("videoEl").style.filter = f;
-  document.getElementById("iframeEl").style.filter = f;
-  const b = document.getElementById("pmBrBtn");
-  if (b) b.textContent = lv === 1.0 ? "☀ عادي" : ("☀ " + Math.round(lv * 100) + "%");
-}
-function cycleBrightness() {
-  brightIdx = (brightIdx + 1) % brightLevels.length;
-  applyBrightness();
-  showUiTemp();
-}
 function showUiTemp() {
   const pm = document.querySelector(".player-modal");
   if (!pm) return;
   pm.classList.remove("ui-hidden");
   clearTimeout(uiHideTimer);
-  uiHideTimer = setTimeout(() => pm.classList.add("ui-hidden"), 3000);
+  uiHideTimer = setTimeout(() => pm.classList.add("ui-hidden"), 2500);
 }
 function toggleUi() {
   const pm = document.querySelector(".player-modal");
